@@ -364,10 +364,11 @@
         </a>
 
         <!-- Desktop Menu -->
-        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-300">
+        <nav class="hidden md:flex items-center gap-5 lg:gap-6 text-sm font-medium text-zinc-300">
           <a href="#layanan" class="hover:text-gold-300 transition">Layanan</a>
           <a href="#portofolio" class="hover:text-gold-300 transition">Portofolio</a>
           <a href="#paket" class="hover:text-gold-300 transition">Paket &amp; Harga</a>
+          <a href="#jadwal" class="hover:text-gold-300 transition">Jadwal</a>
           <a href="#stand-cikole" class="hover:text-gold-300 transition">Stand Cikole</a>
           <a href="#artikel" class="hover:text-gold-300 transition">Artikel</a>
           <a href="#area" class="hover:text-gold-300 transition">Area</a>
@@ -395,6 +396,7 @@
         <a href="#layanan" class="mobile-nav-link flex items-center justify-between py-2.5 px-3.5 rounded-xl text-sm font-medium text-zinc-200 hover:bg-gold-500/10 hover:text-gold-300 transition">Layanan <span class="text-gold-500/50 text-xs">&rarr;</span></a>
         <a href="#portofolio" class="mobile-nav-link flex items-center justify-between py-2.5 px-3.5 rounded-xl text-sm font-medium text-zinc-200 hover:bg-gold-500/10 hover:text-gold-300 transition">Portofolio <span class="text-gold-500/50 text-xs">&rarr;</span></a>
         <a href="#paket" class="mobile-nav-link flex items-center justify-between py-2.5 px-3.5 rounded-xl text-sm font-medium text-zinc-200 hover:bg-gold-500/10 hover:text-gold-300 transition">Paket &amp; Harga <span class="text-gold-500/50 text-xs">&rarr;</span></a>
+        <a href="#jadwal" class="mobile-nav-link flex items-center justify-between py-2.5 px-3.5 rounded-xl text-sm font-medium text-zinc-200 hover:bg-gold-500/10 hover:text-gold-300 transition">Cek Jadwal &amp; Slot <span class="text-gold-500/50 text-xs">&rarr;</span></a>
         <a href="#stand-cikole" class="mobile-nav-link flex items-center justify-between py-2.5 px-3.5 rounded-xl text-sm font-medium text-zinc-200 hover:bg-gold-500/10 hover:text-gold-300 transition">Stand Pal 16 Cikole <span class="text-gold-500/50 text-xs">&rarr;</span></a>
         <a href="#artikel" class="mobile-nav-link flex items-center justify-between py-2.5 px-3.5 rounded-xl text-sm font-medium text-zinc-200 hover:bg-gold-500/10 hover:text-gold-300 transition">Info &amp; Event Terbaru <span class="text-gold-500/50 text-xs">&rarr;</span></a>
         <a href="#area" class="mobile-nav-link flex items-center justify-between py-2.5 px-3.5 rounded-xl text-sm font-medium text-zinc-200 hover:bg-gold-500/10 hover:text-gold-300 transition">Area Liputan <span class="text-gold-500/50 text-xs">&rarr;</span></a>
@@ -846,6 +848,126 @@
             <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
             <span>Diskusikan Kebutuhan Proyek</span>
           </a>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Live Booking Availability Calendar (Google Calendar Sync) -->
+    <section id="jadwal" class="relative py-20 sm:py-24 bg-obsidian-900/60 border-t border-white/5 overflow-x-clip">
+      <div class="absolute top-1/2 right-0 -translate-y-1/2 w-full max-w-[560px] h-[360px] golden-aura opacity-40 pointer-events-none"></div>
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+          <div class="max-w-2xl">
+            <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-gold-400">
+              <span class="w-1.5 h-1.5 rounded-full bg-gold-400 animate-pulse"></span>
+              Kalender Ketersediaan
+            </span>
+            <h2 class="mt-2 font-display font-extrabold text-2xl sm:text-4xl text-white">
+              Cek Tanggal <span class="text-gold-gradient">Booking &amp; Slot Kosong</span>
+            </h2>
+            <p class="mt-3 text-sm sm:text-base text-zinc-400 leading-relaxed">
+              Pilih tanggal tersedia untuk langsung mengunci jadwal via WhatsApp atau otomatis mengisi tanggal di formulir brief proyek di bawah.
+            </p>
+          </div>
+          <div id="calSyncBadge" class="self-start md:self-auto inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-obsidian-950/80 border border-gold-400/25 text-[11px] font-semibold text-gold-200">
+            <span class="w-2 h-2 rounded-full bg-gold-400"></span>
+            <span id="calSyncText">Memuat status jadwal...</span>
+          </div>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Calendar Card -->
+          <div class="lg:col-span-8 gold-border-card rounded-3xl p-4 sm:p-6 bg-obsidian-950/90 backdrop-blur-sm">
+            <!-- Header Month Switcher -->
+            <div class="flex items-center justify-between gap-3 mb-5">
+              <div>
+                <h3 id="calMonthTitle" class="font-display font-bold text-lg sm:text-2xl text-white">Desember 2026</h3>
+                <p class="text-[11px] text-zinc-400 mt-0.5">Zona waktu WIB (Asia/Jakarta)</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="calPrevBtn" type="button" aria-label="Bulan sebelumnya"
+                        class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-obsidian-900 border border-white/10 hover:border-gold-400/50 text-zinc-200 hover:text-gold-300 flex items-center justify-center transition disabled:opacity-35 disabled:cursor-not-allowed">
+                  <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                </button>
+                <button id="calNextBtn" type="button" aria-label="Bulan berikutnya"
+                        class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-obsidian-900 border border-white/10 hover:border-gold-400/50 text-zinc-200 hover:text-gold-300 flex items-center justify-center transition disabled:opacity-35 disabled:cursor-not-allowed">
+                  <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Weekday Headers -->
+            <div class="grid grid-cols-7 gap-1.5 sm:gap-2 mb-2 text-center">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-zinc-500 py-1">Sen</div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-zinc-500 py-1">Sel</div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-zinc-500 py-1">Rab</div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-zinc-500 py-1">Kam</div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-zinc-500 py-1">Jum</div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-gold-400/80 py-1">Sab</div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-gold-400/80 py-1">Min</div>
+            </div>
+
+            <!-- Days Grid -->
+            <div id="calDaysGrid" class="grid grid-cols-7 gap-1.5 sm:gap-2"></div>
+
+            <!-- Legend -->
+            <div class="mt-5 pt-4 border-t border-white/10 flex flex-wrap items-center gap-x-5 gap-y-2.5 text-[11px] text-zinc-300">
+              <span class="inline-flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span> Tersedia
+              </span>
+              <span class="inline-flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span> Slot Terbatas (tanya jam)
+              </span>
+              <span class="inline-flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span> Sudah Dibooking
+              </span>
+              <span class="inline-flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-sm border border-gold-400/60 bg-gold-500/15"></span> Stand Pal 16 Cikole (Min &amp; Sen)
+              </span>
+            </div>
+          </div>
+
+          <!-- Selected Date Detail Panel -->
+          <div class="lg:col-span-4 gold-border-card rounded-3xl p-5 sm:p-6 bg-obsidian-950/90 backdrop-blur-sm">
+            <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-zinc-400">Detail Tanggal Pilihan</span>
+            <h3 id="calDetailDate" class="mt-2 font-display font-extrabold text-xl sm:text-2xl text-white leading-snug">
+              Pilih tanggal di kalender
+            </h3>
+
+            <div id="calDetailStatusWrap" class="mt-3">
+              <span id="calDetailBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                Siap Dipilih
+              </span>
+            </div>
+
+            <p id="calDetailDesc" class="mt-4 text-sm text-zinc-300 leading-relaxed">
+              Klik salah satu tanggal berwarna terang untuk melihat status slot jam dan langsung memulai booking dengan cepat.
+            </p>
+
+            <div id="calDetailStandNote" class="hidden mt-4 p-3 rounded-xl bg-gold-500/10 border border-gold-400/25 text-xs text-gold-200 leading-relaxed">
+              Hari Minggu &amp; Senin tim juga standby di <strong>Pal 16 Cikole, Lembang</strong>. Jadwal di luar area tetap bisa dikonfirmasi via WhatsApp.
+            </div>
+
+            <div class="mt-6 space-y-2.5">
+              <a id="calWaBtn" href="https://wa.me/6289609612788?text=Halo%20Video%20Drone%20Bandung%2C%20saya%20ingin%20cek%20ketersediaan%20jadwal%20shoot."
+                 target="_blank" rel="noopener noreferrer"
+                 class="flex items-center justify-center gap-2 w-full py-3 px-4 rounded-full text-xs sm:text-sm font-bold btn-gold transition">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                <span id="calWaBtnText">Cek Slot via WhatsApp</span>
+              </a>
+              <button id="calUseInBriefBtn" type="button"
+                      class="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-full text-xs font-bold btn-ghost-gold transition">
+                <i data-lucide="arrow-down" class="w-3.5 h-3.5"></i>
+                <span>Pakai Tanggal di Brief Proyek</span>
+              </button>
+            </div>
+
+            <p id="calUpdatedNote" class="mt-5 text-[11px] text-zinc-500 leading-relaxed">
+              Sinkronisasi langsung dengan Google Calendar Video Drone Bandung.
+            </p>
+          </div>
         </div>
       </div>
     </section>
@@ -1653,6 +1775,286 @@
           });
         }
       });
+
+
+      // ============================================================
+      // Custom Dark & Gold Booking Calendar (Google Calendar Sync)
+      // ============================================================
+      // Tempel URL Web App dari Google Apps Script (jadwal_drone_api.js) di bawah ini.
+      // Selama kosong (''), kalender berjalan dalam Mode Pratinjau (contoh visual).
+      const KALENDER_API_URL = 'https://script.google.com/macros/s/AKfycbxuJtNnFwXFF2SvRpAIBbAyjZ232QHjbU6PTHo7o54jYC9M5qjlNMyNbsLP2tS1fvpDuQ/exec';
+
+      const calState = {
+        now: new Date(),
+        viewYear: new Date().getFullYear(),
+        viewMonth: new Date().getMonth(),
+        maxOffset: 3, // bulan ini + 3 bulan ke depan
+        bookedMap: {}, // { 'YYYY-MM-DD': 'booked' | 'partial' }
+        selectedDateKey: null,
+        isLive: false
+      };
+
+      const BULAN_ID = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+      const HARI_ID = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+
+      const pad2 = (n) => String(n).padStart(2, '0');
+      const toDateKey = (y, m, d) => `${y}-${pad2(m + 1)}-${pad2(d)}`;
+      const parseDateKey = (key) => {
+        const [y, m, d] = key.split('-').map(Number);
+        return new Date(y, m - 1, d);
+      };
+      const formatDateLongID = (key) => {
+        const dt = parseDateKey(key);
+        return `${HARI_ID[dt.getDay()]}, ${dt.getDate()} ${BULAN_ID[dt.getMonth()]} ${dt.getFullYear()}`;
+      };
+
+      const seedDemoDates = () => {
+        const base = new Date();
+        const addDays = (offset) => {
+          const d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + offset);
+          return toDateKey(d.getFullYear(), d.getMonth(), d.getDate());
+        };
+        return {
+          [addDays(2)]: 'partial',
+          [addDays(5)]: 'booked',
+          [addDays(6)]: 'booked',
+          [addDays(11)]: 'partial',
+          [addDays(15)]: 'booked'
+        };
+      };
+
+      const calMonthTitle = document.getElementById('calMonthTitle');
+      const calDaysGrid = document.getElementById('calDaysGrid');
+      const calPrevBtn = document.getElementById('calPrevBtn');
+      const calNextBtn = document.getElementById('calNextBtn');
+      const calSyncText = document.getElementById('calSyncText');
+      const calDetailDate = document.getElementById('calDetailDate');
+      const calDetailBadge = document.getElementById('calDetailBadge');
+      const calDetailDesc = document.getElementById('calDetailDesc');
+      const calDetailStandNote = document.getElementById('calDetailStandNote');
+      const calWaBtn = document.getElementById('calWaBtn');
+      const calWaBtnText = document.getElementById('calWaBtnText');
+      const calUseInBriefBtn = document.getElementById('calUseInBriefBtn');
+      const calUpdatedNote = document.getElementById('calUpdatedNote');
+
+      const updateCalendarDetail = (key) => {
+        if (!key || !calDetailDate) return;
+        calState.selectedDateKey = key;
+        const dt = parseDateKey(key);
+        const todayStart = new Date(calState.now.getFullYear(), calState.now.getMonth(), calState.now.getDate());
+        const isPast = dt < todayStart;
+        const status = calState.bookedMap[key] || 'available';
+        const isStandDay = dt.getDay() === 0 || dt.getDay() === 1; // Minggu & Senin
+        const formatted = formatDateLongID(key);
+
+        calDetailDate.textContent = formatted;
+        calDetailStandNote.classList.toggle('hidden', !isStandDay || isPast);
+
+        if (isPast) {
+          calDetailBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-zinc-800 text-zinc-400 border border-white/10';
+          calDetailBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-zinc-500"></span>Sudah Berlalu';
+          calDetailDesc.textContent = 'Tanggal ini sudah lewat. Silakan pilih tanggal hari ini atau mendatang.';
+          calWaBtnText.textContent = 'Tanya Jadwal Lain via WA';
+          calWaBtn.href = `https://wa.me/6289609612788?text=${encodeURIComponent('Halo Video Drone Bandung, saya ingin menanyakan ketersediaan jadwal drone terdekat.')}`;
+          calUseInBriefBtn.disabled = true;
+          calUseInBriefBtn.classList.add('opacity-40', 'cursor-not-allowed');
+        } else if (status === 'booked') {
+          calDetailBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-rose-500/15 text-rose-300 border border-rose-500/30';
+          calDetailBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span>Sudah Dibooking';
+          calDetailDesc.textContent = 'Slot utama tanggal ini sudah terisi. Silakan pilih tanggal lain, atau hubungi kami jika ingin masuk waiting list.';
+          calWaBtnText.textContent = 'Tanya Alternatif / Waiting List';
+          calWaBtn.href = `https://wa.me/6289609612788?text=${encodeURIComponent(`Halo Video Drone Bandung, saya lihat tanggal ${formatted} sudah terisi. Apakah ada slot alternatif atau waiting list?`)}`;
+          calUseInBriefBtn.disabled = true;
+          calUseInBriefBtn.classList.add('opacity-40', 'cursor-not-allowed');
+        } else if (status === 'partial') {
+          calDetailBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-400/30';
+          calDetailBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>Slot Terbatas';
+          calDetailDesc.textContent = 'Sebagian jam di tanggal ini sudah terisi, namun masih berpeluang untuk Paket Express (1 jam) atau sesi lain. Konfirmasi jam via WhatsApp.';
+          calWaBtnText.textContent = 'Cek Sisa Jam via WhatsApp';
+          calWaBtn.href = `https://wa.me/6289609612788?text=${encodeURIComponent(`Halo Video Drone Bandung, saya tertarik booking tanggal ${formatted} (status slot terbatas). Jam berapa saja yang masih tersedia?`)}`;
+          calUseInBriefBtn.disabled = false;
+          calUseInBriefBtn.classList.remove('opacity-40', 'cursor-not-allowed');
+        } else {
+          calDetailBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30';
+          calDetailBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Tersedia';
+          calDetailDesc.textContent = 'Tanggal ini masih terbuka untuk Paket Express (1 jam), Half-Day (4 jam), maupun Full-Day (8 jam).';
+          calWaBtnText.textContent = 'Booking Tanggal Ini via WA';
+          calWaBtn.href = `https://wa.me/6289609612788?text=${encodeURIComponent(`Halo Video Drone Bandung, saya ingin booking jadwal drone untuk tanggal ${formatted}. Mohon info ketersediaan & estimasi biaya.`)}`;
+          calUseInBriefBtn.disabled = false;
+          calUseInBriefBtn.classList.remove('opacity-40', 'cursor-not-allowed');
+        }
+      };
+
+      const renderCalendar = () => {
+        if (!calDaysGrid || !calMonthTitle) return;
+        const y = calState.viewYear;
+        const m = calState.viewMonth;
+        calMonthTitle.textContent = `${BULAN_ID[m]} ${y}`;
+
+        const minY = calState.now.getFullYear();
+        const minM = calState.now.getMonth();
+        const currentDiff = (y - minY) * 12 + (m - minM);
+        if (calPrevBtn) calPrevBtn.disabled = currentDiff <= 0;
+        if (calNextBtn) calNextBtn.disabled = currentDiff >= calState.maxOffset;
+
+        const firstDayJs = new Date(y, m, 1).getDay(); // 0=Sun..6=Sat
+        const offsetMonday = (firstDayJs + 6) % 7; // 0=Mon..6=Sun
+        const daysInMonth = new Date(y, m + 1, 0).getDate();
+        const todayStart = new Date(calState.now.getFullYear(), calState.now.getMonth(), calState.now.getDate());
+        const todayKey = toDateKey(calState.now.getFullYear(), calState.now.getMonth(), calState.now.getDate());
+
+        let cells = '';
+        for (let i = 0; i < offsetMonday; i++) {
+          cells += '<div class="aspect-square rounded-xl"></div>';
+        }
+
+        for (let d = 1; d <= daysInMonth; d++) {
+          const key = toDateKey(y, m, d);
+          const dt = new Date(y, m, d);
+          const isPast = dt < todayStart;
+          const isToday = key === todayKey;
+          const isSelected = key === calState.selectedDateKey;
+          const status = calState.bookedMap[key] || 'available';
+          const isStandDay = dt.getDay() === 0 || dt.getDay() === 1;
+
+          let cls = 'relative aspect-square rounded-xl border text-xs sm:text-sm font-semibold flex flex-col items-center justify-center transition select-none ';
+          let dot = '';
+
+          if (isPast) {
+            cls += 'bg-obsidian-950/30 border-white/5 text-zinc-600 cursor-default';
+          } else if (status === 'booked') {
+            cls += 'bg-rose-950/35 border-rose-500/25 text-rose-300/75 hover:border-rose-400/60 cursor-pointer';
+            dot = '<span class="mt-1 w-1.5 h-1.5 rounded-full bg-rose-500/80"></span>';
+          } else if (status === 'partial') {
+            cls += 'bg-amber-950/25 border-amber-400/30 text-amber-200 hover:border-amber-400 hover:bg-amber-500/10 cursor-pointer';
+            dot = '<span class="mt-1 w-1.5 h-1.5 rounded-full bg-amber-400"></span>';
+          } else if (isStandDay) {
+            cls += 'bg-gold-500/10 border-gold-400/35 text-gold-100 hover:border-gold-400 hover:bg-gold-500/20 cursor-pointer';
+            dot = '<span class="mt-1 w-1.5 h-1.5 rounded-full bg-emerald-400"></span>';
+          } else {
+            cls += 'bg-obsidian-900/70 border-white/10 text-zinc-100 hover:border-gold-400/70 hover:bg-gold-500/10 cursor-pointer';
+            dot = '<span class="mt-1 w-1.5 h-1.5 rounded-full bg-emerald-400"></span>';
+          }
+
+          if (isSelected) {
+            cls += ' ring-2 ring-gold-400 border-gold-400 scale-[1.03] z-10';
+          } else if (isToday && !isPast) {
+            cls += ' ring-1 ring-gold-400/60';
+          }
+
+          const numCls = (!isPast && status === 'booked') ? 'line-through decoration-rose-400/70' : '';
+          const standCorner = (!isPast && isStandDay)
+            ? '<span class="hidden sm:block absolute top-1 right-1 text-[8px] font-bold text-gold-400/80 leading-none">C</span>'
+            : '';
+
+          cells += `<button type="button" class="cal-day-btn ${cls}" data-date="${key}" ${isPast ? 'disabled' : ''} aria-label="${formatDateLongID(key)}">
+            ${standCorner}
+            <span class="${numCls}">${d}</span>
+            ${dot}
+          </button>`;
+        }
+
+        calDaysGrid.innerHTML = cells;
+
+        calDaysGrid.querySelectorAll('.cal-day-btn:not([disabled])').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const key = btn.getAttribute('data-date');
+            updateCalendarDetail(key);
+            renderCalendar();
+            if (typeof window.gtag === 'function') {
+              window.gtag('event', 'select_booking_date', {
+                event_category: 'booking',
+                event_label: key,
+                status: calState.bookedMap[key] || 'available'
+              });
+            }
+          });
+        });
+      };
+
+      if (calPrevBtn) {
+        calPrevBtn.addEventListener('click', () => {
+          calState.viewMonth -= 1;
+          if (calState.viewMonth < 0) {
+            calState.viewMonth = 11;
+            calState.viewYear -= 1;
+          }
+          renderCalendar();
+        });
+      }
+
+      if (calNextBtn) {
+        calNextBtn.addEventListener('click', () => {
+          calState.viewMonth += 1;
+          if (calState.viewMonth > 11) {
+            calState.viewMonth = 0;
+            calState.viewYear += 1;
+          }
+          renderCalendar();
+        });
+      }
+
+      if (calUseInBriefBtn) {
+        calUseInBriefBtn.addEventListener('click', () => {
+          if (!calState.selectedDateKey) return;
+          const optTanggal = document.getElementById('optTanggal');
+          if (optTanggal) {
+            optTanggal.value = calState.selectedDateKey;
+            optTanggal.dispatchEvent(new Event('change', { bubbles: true }));
+          }
+          const estimatorEl = document.getElementById('estimator');
+          if (estimatorEl) {
+            estimatorEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+          if (typeof showToast === 'function') {
+            showToast('Tanggal dimasukkan ke Brief Proyek');
+          }
+        });
+      }
+
+      const initBookingCalendar = async () => {
+        if (!calDaysGrid) return;
+        const todayKey = toDateKey(calState.now.getFullYear(), calState.now.getMonth(), calState.now.getDate());
+        calState.selectedDateKey = todayKey;
+
+        if (!KALENDER_API_URL) {
+          calState.bookedMap = seedDemoDates();
+          calState.isLive = false;
+          if (calSyncText) calSyncText.textContent = 'Mode Pratinjau (Contoh)';
+          if (calUpdatedNote) calUpdatedNote.textContent = 'Pasang URL Web App Google Apps Script di KALENDER_API_URL untuk sinkronisasi live dari Google Calendar.';
+          updateCalendarDetail(todayKey);
+          renderCalendar();
+          return;
+        }
+
+        try {
+          const res = await fetch(KALENDER_API_URL, { cache: 'no-store' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          if (data && data.ok && data.dates) {
+            calState.bookedMap = data.dates;
+            calState.isLive = true;
+            if (calSyncText) calSyncText.textContent = 'Live Google Calendar';
+            if (calUpdatedNote && data.updatedAt) {
+              const t = new Date(data.updatedAt);
+              const jam = `${pad2(t.getHours())}:${pad2(t.getMinutes())}`;
+              calUpdatedNote.textContent = `Tersinkron otomatis dengan Google Calendar (diperbarui pukul ${jam} WIB).`;
+            }
+          } else {
+            throw new Error('Format data tidak valid');
+          }
+        } catch (err) {
+          calState.bookedMap = {};
+          calState.isLive = false;
+          if (calSyncText) calSyncText.textContent = 'Gagal memuat — cek via WA';
+          if (calUpdatedNote) calUpdatedNote.textContent = 'Status kalender sedang memuat ulang. Silakan konfirmasi ketersediaan langsung melalui WhatsApp.';
+        }
+
+        updateCalendarDetail(todayKey);
+        renderCalendar();
+      };
+
+      initBookingCalendar();
 
       // FAQ accordion
       document.querySelectorAll('.faq-toggle').forEach((btn) => {
