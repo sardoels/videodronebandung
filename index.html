@@ -3,6 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Google tag (gtag.js) - GA4 Analytics & Conversion Tracking -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JL4K0TX99P"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-JL4K0TX99P');
+  </script>
+
   <title>Video Drone Bandung — Jasa Aerial &amp; FPV Drone Profesional | @videodronebandung</title>
   <meta name="description" content="Jasa videografi &amp; fotografi drone aerial dan FPV profesional di Bandung, Cimahi, Lembang, Padalarang, Ciwidey, Pangalengan, dan Jatinangor. Spesialis corporate outing, off-road, villa/resort, indoor FPV, dan konten media sosial." />
   <meta name="keywords" content="jasa drone bandung, video drone bandung, sewa drone lembang, fpv drone bandung, dokumentasi outing bandung, drone villa bandung, pal 16 cikole drone" />
@@ -1328,6 +1337,26 @@
             articlesGrid.innerHTML = '<div class="gold-border-card rounded-2xl p-6 text-sm text-zinc-400 md:col-span-3">Gagal memuat artikel terbaru.</div>';
           });
       }
+
+      // GA4 Conversion Tracking (WhatsApp leads & brief copy)
+      document.addEventListener('click', (e) => {
+        const waLink = e.target.closest('a[href*="wa.me"]');
+        if (waLink && typeof window.gtag === 'function') {
+          const label = (waLink.id || waLink.textContent || 'whatsapp_click').trim().slice(0, 60);
+          window.gtag('event', 'generate_lead', {
+            method: 'whatsapp',
+            event_category: 'lead',
+            event_label: label
+          });
+        }
+        const copyBtn = e.target.closest('#copyBriefBtn');
+        if (copyBtn && typeof window.gtag === 'function') {
+          window.gtag('event', 'copy_brief', {
+            event_category: 'engagement',
+            event_label: state.kategori || 'brief'
+          });
+        }
+      });
 
       // FAQ accordion
       document.querySelectorAll('.faq-toggle').forEach((btn) => {
