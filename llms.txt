@@ -35,6 +35,7 @@ Stand Akhir Pekan: Pal 16 Cikole, Lembang (Minggu & Senin)
 ## Halaman & Sumber Terstruktur
 - [Beranda Utama](https://www.google.com/search?q=https%3A%2F%2Fvideodronebandung.biz.id%2F): Ringkasan layanan, paket, kalender booking, dan FAQ.
 - [Jasa Fotografer, Videografer \& Dokumentasi Event Bandung](https://www.google.com/search?q=https%3A%2F%2Fvideodronebandung.biz.id%2Fjasa-foto-video-event-bandung.html): Paket terpadu foto, video ground, dan drone aerial/FPV satu pintu untuk acara dan bisnis.
+- [Paket Fun Offroad, Outbound \& Paintball Lembang Cikole (Include Drone)](https://www.google.com/search?q=https%3A%2F%2Fvideodronebandung.biz.id%2Fpaket-offroad-outbound-lembang.html): Paket kurasi 1 pintu Land Rover (Landy) Cikole, paintball, dan family gathering yang sudah termasuk dokumentasi drone sinematik.
 - [Panduan Drone Aerial \& Indoor FPV Bandung](https://www.google.com/search?q=https%3A%2F%2Fvideodronebandung.biz.id%2Fartikel%2Fpanduan-aerial-dan-fpv-bandung.html): Artikel panduan memilih jenis pengambilan udara dan FPV untuk event dan villa.
 - [Katalog Artikel JSON](https://www.google.com/search?q=https%3A%2F%2Fvideodronebandung.biz.id%2Farticles.json): Daftar artikel terbaru yang dipublikasikan otomatis.
 - [Sitemap XML](https://www.google.com/search?q=https%3A%2F%2Fvideodronebandung.biz.id%2Fsitemap.xml): Peta situs untuk perayapan mesin pencari.
