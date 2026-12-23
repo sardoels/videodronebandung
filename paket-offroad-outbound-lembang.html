@@ -102,7 +102,14 @@
           "Gunung Putri",
           "Pal 16 Cikole",
           "Bandung"
-        ]
+        ],
+        "offers": {
+          "@type": "AggregateOffer",
+          "priceCurrency": "IDR",
+          "lowPrice": "165000",
+          "highPrice": "750000",
+          "offerCount": "4"
+        }
       },
       {
         "@type": "FAQPage",
@@ -129,6 +136,14 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Pilihan area populer meliputi Hutan Pinus Cikole, Pal 16 Cikole, trek Sukawana, jalur Gunung Putri, Grafika Cikole, Kebon Pines, serta kawasan Lembang dan Bandung Barat lainnya."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Berapa estimasi harga paket offroad, paintball, dan outbound Lembang include drone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Estimasi mulai Rp165.000–Rp185.000/orang untuk Paintball + Drone Express (grup 10–30 orang), dan mulai Rp400.000/orang untuk Fun Offroad Land Rover Cikole + Drone Express (minimal 6–7 orang per jeep) atau Rp2.800.000/jeep. Anda dapat menghitung simulasi akurat langsung pada Generator Itinerary & Estimasi Harga di halaman ini."
             }
           },
           {
@@ -448,161 +463,178 @@
       </div>
     </section>
 
-    <!-- Interactive Itinerary & Package Builder (NO prices — WA estimate only, Drone ALWAYS included) -->
+    <!-- Interactive Itinerary & Auto-Price Estimator (Real EO Costs + Official Drone Rates, Drone ALWAYS included) -->
     <section id="rundown" class="py-20 bg-obsidian-900/60 border-y border-white/5">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto">
-          <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold-400">Generator Itinerary Interaktif</span>
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold-400">Generator Itinerary &amp; Estimasi Harga</span>
           <h2 class="mt-2 font-display font-extrabold text-2xl sm:text-4xl text-white">
-            Susun Rundown &amp; Paket Anda Sendiri
+            Susun Rundown &amp; Hitung Estimasi Otomatis
           </h2>
           <p class="mt-3 text-sm text-zinc-400 leading-relaxed">
-            Pilih aktivitas, durasi, dan jumlah peserta — itinerary jam per jam langsung tersusun otomatis, siap disalin ke grup panitia atau dikirim ke WhatsApp untuk estimasi resmi.
+            Atur jumlah peserta, aktivitas, dan durasi — jadwal jam per jam dan estimasi biaya langsung tampil otomatis dengan <strong>dokumentasi drone wajib termasuk</strong>.
           </p>
         </div>
 
         <div class="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <!-- Left: Builder Controls -->
+          <!-- Left: Controls -->
           <div class="lg:col-span-7 gold-border-card rounded-3xl p-6 sm:p-7 space-y-6">
-            <!-- 1. Area & Durasi -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label for="itinArea" class="block text-xs font-bold uppercase tracking-wider text-gold-400 mb-2">1. Area Lokasi</label>
-                <select id="itinArea" class="w-full px-4 py-3 rounded-xl bg-obsidian-950 border border-white/10 text-sm text-white focus:outline-none focus:border-gold-400/70">
-                  <option value="Cikole – Lembang (Hutan Pinus / Pal 16)">Cikole – Lembang (Hutan Pinus / Pal 16)</option>
-                  <option value="Sukawana – Kebun Teh Lembang">Sukawana – Kebun Teh Lembang</option>
-                  <option value="Grafika / Orchid Forest Lembang">Grafika / Orchid Forest Lembang</option>
-                </select>
+            <!-- 1. Area -->
+            <div>
+              <label for="itinArea" class="block text-xs font-bold uppercase tracking-wider text-gold-400 mb-2">1. Area Lokasi</label>
+              <select id="itinArea" class="w-full px-4 py-3 rounded-xl bg-obsidian-950 border border-white/10 text-sm text-white focus:outline-none focus:border-gold-400/70">
+                <option value="Cikole – Lembang (Hutan Pinus / Pal 16)">Cikole – Lembang (Hutan Pinus / Pal 16)</option>
+                <option value="Sukawana – Kebun Teh Lembang">Sukawana – Kebun Teh Lembang</option>
+                <option value="Grafika / Orchid Forest Lembang">Grafika / Orchid Forest Lembang</option>
+              </select>
+            </div>
+
+            <!-- 2. Jumlah Peserta (Input Angka + Preset Cepat) -->
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <label for="itinPax" class="text-xs font-bold uppercase tracking-wider text-gold-400">2. Jumlah Peserta</label>
+                <span id="itinJeepNote" class="text-[11px] text-zinc-400"></span>
               </div>
-              <div>
-                <label for="itinPax" class="block text-xs font-bold uppercase tracking-wider text-gold-400 mb-2">2. Perkiraan Peserta</label>
-                <select id="itinPax" class="w-full px-4 py-3 rounded-xl bg-obsidian-950 border border-white/10 text-sm text-white focus:outline-none focus:border-gold-400/70">
-                  <option value="6–15 orang (Grup Kecil / Keluarga)">6–15 orang (Grup Kecil / Keluarga)</option>
-                  <option value="16–30 orang (Divisi / Komunitas)" selected>16–30 orang (Divisi / Komunitas)</option>
-                  <option value="31–60 orang (Rombongan Kantor)">31–60 orang (Rombongan Kantor)</option>
-                  <option value="61–100+ orang (Gathering Besar)">61–100+ orang (Gathering Besar)</option>
-                </select>
+              <div class="flex flex-wrap items-center gap-2">
+                <input id="itinPax" type="number" min="4" max="200" value="20"
+                       class="w-24 px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-gold-400/40 text-sm font-bold text-white text-center focus:outline-none focus:border-gold-300" />
+                <span class="text-xs text-zinc-400 mr-1">orang</span>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" data-pax="7" class="itin-pax-chip px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-obsidian-950 border border-white/10 text-zinc-300 hover:border-gold-400/50 transition">7</button>
+                  <button type="button" data-pax="14" class="itin-pax-chip px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-obsidian-950 border border-white/10 text-zinc-300 hover:border-gold-400/50 transition">14</button>
+                  <button type="button" data-pax="20" class="itin-pax-chip px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-gold-500/20 border border-gold-400/60 text-gold-200 transition">20</button>
+                  <button type="button" data-pax="30" class="itin-pax-chip px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-obsidian-950 border border-white/10 text-zinc-300 hover:border-gold-400/50 transition">30</button>
+                  <button type="button" data-pax="50" class="itin-pax-chip px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-obsidian-950 border border-white/10 text-zinc-300 hover:border-gold-400/50 transition">50</button>
+                </div>
               </div>
             </div>
 
-            <!-- 2. Durasi -->
+            <!-- 3. Durasi -->
             <div>
-              <p class="text-xs font-bold uppercase tracking-wider text-gold-400 mb-2">3. Durasi Kegiatan</p>
-              <div class="grid grid-cols-2 gap-3" id="itinDurationWrap">
+              <p class="text-xs font-bold uppercase tracking-wider text-gold-400 mb-2">3. Durasi &amp; Paket Drone Wajib</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="itinDurationWrap">
                 <button type="button" data-duration="half" class="itin-dur-btn px-4 py-3 rounded-xl text-left text-sm font-semibold border border-gold-400 bg-gold-500/15 text-gold-200 transition">
-                  <span class="block">Half-Day</span>
-                  <span class="block text-[11px] font-normal text-zinc-400 mt-0.5">±4–5 jam (08.00 – 12.30)</span>
+                  <span class="block">Half-Day (±4–5 Jam)</span>
+                  <span class="block text-[11px] font-normal text-zinc-400 mt-0.5">Include Drone Express (Rp350rb / grup)</span>
                 </button>
                 <button type="button" data-duration="full" class="itin-dur-btn px-4 py-3 rounded-xl text-left text-sm font-semibold border border-white/10 bg-obsidian-950 text-zinc-300 hover:border-gold-400/40 transition">
-                  <span class="block">Full-Day</span>
-                  <span class="block text-[11px] font-normal text-zinc-400 mt-0.5">±7–8 jam (08.00 – 15.30)</span>
+                  <span class="block">Full-Day (±7–8 Jam)</span>
+                  <span class="block text-[11px] font-normal text-zinc-400 mt-0.5">Include Drone Corporate (Rp1,3jt / grup)</span>
                 </button>
               </div>
             </div>
 
-            <!-- 3. Aktivitas Utama -->
+            <!-- 4. Aktivitas Utama -->
             <div>
-              <p class="text-xs font-bold uppercase tracking-wider text-gold-400 mb-2">4. Pilih Aktivitas Utama <span class="text-zinc-500 font-normal normal-case">(bisa lebih dari satu)</span></p>
+              <p class="text-xs font-bold uppercase tracking-wider text-gold-400 mb-2">4. Pilih Aktivitas Utama <span class="text-zinc-500 font-normal normal-case">(bisa kombinasi)</span></p>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <label class="flex items-start gap-3 p-3.5 rounded-xl bg-obsidian-950 border border-white/10 hover:border-gold-400/40 cursor-pointer transition">
                   <input type="checkbox" class="itin-act mt-0.5 accent-[#d4af37]" value="offroad" checked />
                   <span>
                     <span class="block text-sm font-semibold text-white">Fun Offroad Landy</span>
-                    <span class="block text-[11px] text-zinc-400">Trek hutan pinus &amp; jalur lumpur Cikole</span>
+                    <span class="block text-[11px] text-zinc-400">±Rp350rb/org (min. 6–7 org/jeep)</span>
                   </span>
                 </label>
                 <label class="flex items-start gap-3 p-3.5 rounded-xl bg-obsidian-950 border border-white/10 hover:border-gold-400/40 cursor-pointer transition">
                   <input type="checkbox" class="itin-act mt-0.5 accent-[#d4af37]" value="outbound" checked />
                   <span>
                     <span class="block text-sm font-semibold text-white">Outbound &amp; Team Building</span>
-                    <span class="block text-[11px] text-zinc-400">Ice breaking &amp; fun games kekompakan</span>
+                    <span class="block text-[11px] text-zinc-400">±Rp150rb/org · ice breaking &amp; games</span>
                   </span>
                 </label>
                 <label class="flex items-start gap-3 p-3.5 rounded-xl bg-obsidian-950 border border-white/10 hover:border-gold-400/40 cursor-pointer transition">
                   <input type="checkbox" class="itin-act mt-0.5 accent-[#d4af37]" value="paintball" />
                   <span>
                     <span class="block text-sm font-semibold text-white">Paintball Battle</span>
-                    <span class="block text-[11px] text-zinc-400">Arena tempur hutan pinus + wasit</span>
+                    <span class="block text-[11px] text-zinc-400">±Rp150rb/org · 40 peluru + wasit</span>
                   </span>
                 </label>
                 <label class="flex items-start gap-3 p-3.5 rounded-xl bg-obsidian-950 border border-white/10 hover:border-gold-400/40 cursor-pointer transition">
                   <input type="checkbox" class="itin-act mt-0.5 accent-[#d4af37]" value="gathering" />
                   <span>
                     <span class="block text-sm font-semibold text-white">Family Gathering &amp; Doorprize</span>
-                    <span class="block text-[11px] text-zinc-400">Sesi santai, foto formasi &amp; kebersamaan</span>
+                    <span class="block text-[11px] text-zinc-400">±Rp75rb/org · sesi santai &amp; formasi</span>
                   </span>
                 </label>
               </div>
             </div>
 
-            <!-- 4. Mandatory Documentation Lock -->
+            <!-- 5. Mandatory Documentation Lock -->
             <div class="rounded-2xl p-4 bg-emerald-500/10 border border-emerald-400/35 flex items-start gap-3">
               <span class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0 mt-0.5">
                 <i data-lucide="shield-check" class="w-4 h-4"></i>
               </span>
               <div class="text-xs leading-relaxed">
-                <p class="font-bold text-emerald-300 uppercase tracking-wider">Wajib Termasuk (Bukan Add-On)</p>
-                <p class="text-zinc-200 mt-0.5">Dokumentasi <strong>Drone Aerial Sinematik &amp; Foto/Video</strong> oleh tim <strong>@videodronebandung</strong> otomatis termasuk di setiap paket — bukan biaya tambahan terpisah.</p>
+                <p class="font-bold text-emerald-300 uppercase tracking-wider">Dokumentasi Wajib Termasuk (Bukan Add-On)</p>
+                <p class="text-zinc-200 mt-0.5">Setiap paket otomatis termasuk pilot &amp; video <strong>Drone Aerial Sinematik @videodronebandung</strong>. Semakin banyak peserta, biaya drone per orang semakin ringan.</p>
               </div>
             </div>
 
-            <!-- 5. Optional Add-ons -->
+            <!-- 6. Optional Add-ons -->
             <div>
               <p class="text-xs font-bold uppercase tracking-wider text-gold-400 mb-2">5. Tambahan Opsional</p>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
                 <label class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-white/10 cursor-pointer hover:border-gold-400/40 transition">
-                  <input type="checkbox" class="itin-addon accent-[#d4af37]" value="Editing Video Aftermovie / Reels Siap Tayang" checked />
-                  <span class="text-zinc-200">Editing Aftermovie / Reels</span>
+                  <input type="checkbox" class="itin-addon accent-[#d4af37]" value="edit" checked />
+                  <span class="text-zinc-200">Edit Aftermovie / Reels <span class="text-zinc-500">(+Rp350rb/grup)</span></span>
                 </label>
                 <label class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-white/10 cursor-pointer hover:border-gold-400/40 transition">
-                  <input type="checkbox" class="itin-addon accent-[#d4af37]" value="Makan Siang & Coffee Break" />
-                  <span class="text-zinc-200">Makan Siang &amp; Coffee Break</span>
+                  <input type="checkbox" class="itin-addon accent-[#d4af37]" value="meal" />
+                  <span class="text-zinc-200">Makan &amp; Coffee Break <span class="text-zinc-500">(+Rp50rb/org)</span></span>
                 </label>
                 <label class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-white/10 cursor-pointer hover:border-gold-400/40 transition">
-                  <input type="checkbox" class="itin-addon accent-[#d4af37]" value="MC / Host & Sound System" />
-                  <span class="text-zinc-200">MC / Host &amp; Sound System</span>
+                  <input type="checkbox" class="itin-addon accent-[#d4af37]" value="mc" />
+                  <span class="text-zinc-200">MC / Sound System <span class="text-zinc-500">(via WA)</span></span>
                 </label>
                 <label class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-white/10 cursor-pointer hover:border-gold-400/40 transition">
-                  <input type="checkbox" class="itin-addon accent-[#d4af37]" value="Transportasi / Shuttle Bus" />
-                  <span class="text-zinc-200">Transportasi / Shuttle Bus</span>
+                  <input type="checkbox" class="itin-addon accent-[#d4af37]" value="bus" />
+                  <span class="text-zinc-200">Shuttle / Transportasi <span class="text-zinc-500">(via WA)</span></span>
                 </label>
               </div>
             </div>
           </div>
 
-          <!-- Right: Live Generated Itinerary Output -->
+          <!-- Right: Live Generated Price & Itinerary Output -->
           <div class="lg:col-span-5 gold-border-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between bg-obsidian-950/90 lg:sticky lg:top-24">
             <div>
               <div class="flex items-center justify-between gap-2 pb-4 border-b border-white/10">
                 <div>
-                  <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-gold-400">Draft Otomatis</span>
-                  <h3 class="font-display font-bold text-lg text-white mt-0.5">Itinerary Kegiatan Anda</h3>
+                  <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-gold-400">Estimasi Otomatis</span>
+                  <h3 class="font-display font-bold text-lg text-white mt-0.5">Paket &amp; Itinerary Anda</h3>
                 </div>
                 <span id="itinBadge" class="px-2.5 py-1 rounded-full bg-gold-500/15 border border-gold-400/35 text-[10px] font-bold text-gold-300">Half-Day</span>
               </div>
 
-              <p id="itinMeta" class="mt-3 text-xs text-zinc-400 leading-relaxed"></p>
-
-              <div id="itinTimeline" class="mt-4 space-y-3 text-xs"></div>
-
-              <div class="mt-5 pt-4 border-t border-white/10">
-                <p class="text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-2">Catatan Harga &amp; Estimasi</p>
-                <p class="text-xs text-zinc-300 leading-relaxed">
-                  Estimasi biaya disesuaikan dengan jumlah peserta, pilihan armada &amp; tanggal kegiatan — kami hitung transparan langsung lewat WhatsApp tanpa biaya tersembunyi.
-                </p>
+              <!-- Price Highlight Box -->
+              <div class="mt-4 p-4 rounded-2xl bg-gradient-to-br from-gold-500/15 via-obsidian-900 to-obsidian-950 border border-gold-400/40">
+                <p class="text-[11px] uppercase tracking-wider text-gold-300 font-semibold">Estimasi Mulai Dari</p>
+                <div class="flex items-baseline gap-1.5 mt-1">
+                  <span id="itinPricePerPax" class="font-display font-extrabold text-2xl sm:text-3xl text-gold-gradient">Rp0</span>
+                  <span class="text-xs text-zinc-400">/ orang</span>
+                </div>
+                <p id="itinTotalNote" class="mt-1.5 text-xs text-zinc-300"></p>
+                <p id="itinBreakdown" class="mt-2 pt-2 border-t border-white/10 text-[11px] text-zinc-400 leading-relaxed"></p>
               </div>
+
+              <p id="itinMeta" class="mt-4 text-xs text-zinc-400 leading-relaxed"></p>
+
+              <div id="itinTimeline" class="mt-3 space-y-2.5 text-xs"></div>
+
+              <p class="mt-4 text-[11px] text-zinc-500 leading-relaxed">
+                *Estimasi awal untuk membantu perencanaan anggaran panitia. Harga final menyesuaikan tanggal (weekday/libur panjang), opsi tambahan <em>via WA</em>, dan ketersediaan armada.
+              </p>
             </div>
 
-            <div class="mt-6 space-y-2.5">
+            <div class="mt-5 space-y-2.5">
               <a id="itinWaBtn" href="https://wa.me/6289609612788" target="_blank" rel="noopener noreferrer"
                  class="flex items-center justify-center gap-2 w-full py-3.5 px-5 rounded-full text-sm font-bold btn-gold transition">
                 <i data-lucide="message-circle" class="w-4 h-4"></i>
-                <span>Kirim &amp; Cek Estimasi via WA</span>
+                <span>Kunci Estimasi &amp; Cek Tanggal via WA</span>
               </a>
               <button type="button" id="itinCopyBtn"
                       class="flex items-center justify-center gap-2 w-full py-3 px-5 rounded-full text-xs font-bold btn-ghost-gold transition">
                 <i data-lucide="copy" class="w-4 h-4"></i>
-                <span id="itinCopyLabel">Salin Itinerary untuk Grup Panitia</span>
+                <span id="itinCopyLabel">Salin Harga &amp; Itinerary untuk Panitia</span>
               </button>
             </div>
           </div>
@@ -613,12 +645,17 @@
         (function() {
           var areaEl = document.getElementById('itinArea');
           var paxEl = document.getElementById('itinPax');
+          var jeepNoteEl = document.getElementById('itinJeepNote');
+          var paxChips = document.querySelectorAll('.itin-pax-chip');
           var durBtns = document.querySelectorAll('.itin-dur-btn');
           var actChecks = document.querySelectorAll('.itin-act');
           var addonChecks = document.querySelectorAll('.itin-addon');
           var timelineEl = document.getElementById('itinTimeline');
           var metaEl = document.getElementById('itinMeta');
           var badgeEl = document.getElementById('itinBadge');
+          var pricePaxEl = document.getElementById('itinPricePerPax');
+          var totalNoteEl = document.getElementById('itinTotalNote');
+          var breakdownEl = document.getElementById('itinBreakdown');
           var waBtn = document.getElementById('itinWaBtn');
           var copyBtn = document.getElementById('itinCopyBtn');
           var copyLabel = document.getElementById('itinCopyLabel');
@@ -630,15 +667,42 @@
             paintball: 'Paintball Battle',
             gathering: 'Family Gathering & Doorprize'
           };
+          var addonLabels = {
+            edit: 'Editing Video Aftermovie / Reels',
+            meal: 'Makan Siang & Coffee Break',
+            mc: 'MC / Host & Sound System (konfirmasi WA)',
+            bus: 'Transportasi / Shuttle Bus (konfirmasi WA)'
+          };
 
           function pad(n) { return (n < 10 ? '0' : '') + n; }
           function fmtTime(mins) { return pad(Math.floor(mins / 60)) + '.' + pad(mins % 60); }
+          function fmtRp(num) {
+            return 'Rp' + Math.round(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+          }
 
-          function buildSchedule() {
+          function getPax() {
+            var v = parseInt(paxEl.value, 10);
+            if (isNaN(v) || v < 4) v = 4;
+            if (v > 200) v = 200;
+            return v;
+          }
+
+          function highlightChips(pax) {
+            paxChips.forEach(function(chip) {
+              var active = parseInt(chip.getAttribute('data-pax'), 10) === pax;
+              chip.className = active
+                ? 'itin-pax-chip px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-gold-500/20 border border-gold-400/60 text-gold-200 transition'
+                : 'itin-pax-chip px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-obsidian-950 border border-white/10 text-zinc-300 hover:border-gold-400/50 transition';
+            });
+          }
+
+          function compute() {
+            var pax = getPax();
+            highlightChips(pax);
+
             var acts = [];
             actChecks.forEach(function(cb) { if (cb.checked) acts.push(cb.value); });
             if (acts.length === 0) {
-              // Ensure at least 1 default activity
               actChecks[0].checked = true;
               acts = [actChecks[0].value];
             }
@@ -647,9 +711,55 @@
             addonChecks.forEach(function(cb) { if (cb.checked) addons.push(cb.value); });
 
             var isFull = duration === 'full';
-            var start = 8 * 60; // 08:00
-            var rows = [];
+            var droneCost = isFull ? 1300000 : 350000;
+            var droneLabel = isFull ? 'Drone Corporate (8 jam)' : 'Drone Express (1 jam titik ikonik)';
 
+            var total = droneCost;
+            var breakdownParts = [droneLabel + ' ' + fmtRp(droneCost)];
+            var jeeps = 0;
+
+            if (acts.indexOf('offroad') !== -1) {
+              jeeps = Math.ceil(pax / 7);
+              var offroadTotal = Math.max(jeeps * 2100000, pax * 350000);
+              total += offroadTotal;
+              breakdownParts.push('Offroad (' + jeeps + ' Landy) ' + fmtRp(offroadTotal));
+              jeepNoteEl.textContent = jeeps + ' unit Landy (maks. 7 org/unit)';
+            } else {
+              jeepNoteEl.textContent = '';
+            }
+
+            if (acts.indexOf('outbound') !== -1) {
+              var outTotal = pax * 150000;
+              total += outTotal;
+              breakdownParts.push('Outbound ' + fmtRp(outTotal));
+            }
+            if (acts.indexOf('paintball') !== -1) {
+              var pbTotal = pax * 150000;
+              total += pbTotal;
+              breakdownParts.push('Paintball ' + fmtRp(pbTotal));
+            }
+            if (acts.indexOf('gathering') !== -1) {
+              var gTotal = pax * 75000;
+              total += gTotal;
+              breakdownParts.push('Gathering ' + fmtRp(gTotal));
+            }
+
+            if (addons.indexOf('edit') !== -1) {
+              total += 350000;
+              breakdownParts.push('Edit Reels/Aftermovie Rp350.000');
+            }
+            if (addons.indexOf('meal') !== -1) {
+              var mealTotal = pax * 50000;
+              total += mealTotal;
+              breakdownParts.push('Makan & Snack ' + fmtRp(mealTotal));
+            }
+
+            var hasCustomWa = (addons.indexOf('mc') !== -1 || addons.indexOf('bus') !== -1);
+            var perPax = Math.ceil((total / pax) / 5000) * 5000; // round up cleanly to nearest 5k
+
+            // Build schedule
+            var start = 8 * 60;
+            var rows = [];
             function addRow(mins, desc) {
               var s = fmtTime(start);
               start += mins;
@@ -657,41 +767,46 @@
             }
 
             addRow(30, 'Kumpul di meeting point ' + areaEl.value + ', registrasi & briefing keselamatan bersama tim drone.');
-
             if (acts.indexOf('outbound') !== -1) {
               addRow(isFull ? 90 : 60, 'Ice breaking, energizer & game kekompakan tim (direkam foto/video & drone sudut lebar).');
             }
             if (acts.indexOf('offroad') !== -1) {
-              addRow(isFull ? 150 : 120, 'Konvoi Fun Offroad Land Rover hutan pinus & jalur lumpur — sesi video drone tracking sinematik.');
+              addRow(isFull ? 150 : 120, 'Konvoi Fun Offroad Land Rover (' + jeeps + ' unit) hutan pinus & jalur lumpur + video drone tracking.');
             }
             if (acts.indexOf('paintball') !== -1) {
-              addRow(isFull ? 90 : 60, 'Permainan Paintball Battle di arena alami (lengkap marker, pelindung & wasit) + footage aksi.');
+              addRow(isFull ? 90 : 60, 'Permainan Paintball Battle (40 peluru, marker, pelindung & wasit) + footage aksi.');
             }
-
             if (isFull) {
-              addRow(60, 'Istirahat, makan siang' + (addons.indexOf('Makan Siang & Coffee Break') !== -1 ? ' & coffee break (termasuk)' : ' (opsional)') + ', dan ibadah.');
+              addRow(60, 'Istirahat, makan siang' + (addons.indexOf('meal') !== -1 ? ' & coffee break (termasuk)' : ' (opsional)') + ', dan ibadah.');
             }
-
             if (acts.indexOf('gathering') !== -1) {
               addRow(isFull ? 75 : 45, 'Sesi Family Gathering, hiburan santai, pembagian doorprize & foto formasi besar dari udara.');
             } else {
-              addRow(30, 'Sesi foto formasi grup dari udara (wajib termasuk) & pengambilan klip penutup.');
+              addRow(30, 'Sesi foto formasi grup dari udara (wajib termasuk) & klip penutup.');
             }
-
             addRow(30, 'Kembali ke titik finish, bersih-bersih & penutupan kegiatan.');
 
             return {
+              pax: pax,
               acts: acts.map(function(k) { return actLabels[k]; }),
-              addons: addons,
+              addons: addons.map(function(k) { return addonLabels[k]; }),
+              total: total,
+              perPax: perPax,
+              breakdownParts: breakdownParts,
+              hasCustomWa: hasCustomWa,
+              droneLabel: droneLabel,
               rows: rows
             };
           }
 
           function render() {
-            var res = buildSchedule();
+            var res = compute();
             var durText = duration === 'full' ? 'Full-Day' : 'Half-Day';
             badgeEl.textContent = durText;
-            metaEl.textContent = areaEl.value + ' • ' + paxEl.value + ' • Dokumentasi Drone Wajib Termasuk';
+            pricePaxEl.textContent = fmtRp(res.perPax);
+            totalNoteEl.textContent = 'Total estimasi grup (' + res.pax + ' org): ±' + fmtRp(res.total) + (res.hasCustomWa ? ' (+ item konfirmasi WA)' : '');
+            breakdownEl.textContent = 'Rincian: ' + res.breakdownParts.join(' • ');
+            metaEl.textContent = areaEl.value + ' • ' + res.droneLabel + ' wajib termasuk';
 
             timelineEl.innerHTML = res.rows.map(function(r) {
               return '<div class="flex gap-3 p-3 rounded-xl bg-obsidian-900/90 border border-white/5">' +
@@ -701,19 +816,19 @@
             }).join('');
 
             var plainLines = [
-              'Halo Video Drone Bandung, saya ingin cek estimasi paket kegiatan dengan rincian berikut:',
+              'Halo Video Drone Bandung, saya ingin mengunci estimasi & cek tanggal kegiatan:',
               '',
               'Area: ' + areaEl.value,
-              'Durasi: ' + durText,
-              'Peserta: ' + paxEl.value,
+              'Durasi: ' + durText + ' (' + res.droneLabel + ' wajib termasuk)',
+              'Jumlah Peserta: ' + res.pax + ' orang',
               'Aktivitas: ' + res.acts.join(', '),
-              'Wajib Termasuk: Dokumentasi Drone Aerial & Foto/Video Sinematik',
               'Tambahan Opsional: ' + (res.addons.length ? res.addons.join(', ') : 'Tidak ada'),
+              'Estimasi Web: ±' + fmtRp(res.perPax) + '/org (Total ±' + fmtRp(res.total) + ')',
               '',
               'Draft Itinerary:',
               res.rows.map(function(r) { return '- ' + r.time + ': ' + r.desc; }).join('\n'),
               '',
-              'Mohon info estimasi harga & ketersediaan tanggal ya. Terima kasih!'
+              'Mohon konfirmasi harga final & ketersediaan tanggal ya. Terima kasih!'
             ].join('\n');
 
             waBtn.href = 'https://wa.me/6289609612788?text=' + encodeURIComponent(plainLines);
@@ -733,7 +848,15 @@
             });
           });
 
+          paxChips.forEach(function(chip) {
+            chip.addEventListener('click', function() {
+              paxEl.value = chip.getAttribute('data-pax');
+              render();
+            });
+          });
+
           areaEl.addEventListener('change', render);
+          paxEl.addEventListener('input', render);
           paxEl.addEventListener('change', render);
           actChecks.forEach(function(cb) { cb.addEventListener('change', render); });
           addonChecks.forEach(function(cb) { cb.addEventListener('change', render); });
@@ -742,8 +865,8 @@
             var txt = copyBtn.dataset.clipboard || '';
             if (navigator.clipboard && navigator.clipboard.writeText) {
               navigator.clipboard.writeText(txt).then(function() {
-                copyLabel.textContent = 'Itinerary Tersalin!';
-                setTimeout(function() { copyLabel.textContent = 'Salin Itinerary untuk Grup Panitia'; }, 2200);
+                copyLabel.textContent = 'Harga & Itinerary Tersalin!';
+                setTimeout(function() { copyLabel.textContent = 'Salin Harga & Itinerary untuk Panitia'; }, 2200);
               });
             }
           });

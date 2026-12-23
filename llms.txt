@@ -11,7 +11,7 @@ Stand Akhir Pekan: Pal 16 Cikole, Lembang (Minggu & Senin)
 - **Drone Aerial Luar Ruang:** Dokumentasi udara untuk corporate outing, gathering, touring/off-road hutan pinus, event komunitas, dan lanskap wisata.
 - **Indoor FPV One-Take:** Penerbangan sinematik mulus menembus ruangan untuk hotel, villa, resort, kafe, restoran, dan showroom.
 - **Jasa Foto, Videografer & Video Shooting Event:** Satu tim terpadu untuk seminar, pameran, launching produk, gathering, Reels harian, serta pembuatan video highlight / recap / aftermovie (2–3 menit).
-- **Paket Fun Offroad, Outbound & Paintball (Include Drone):** Paket kurasi 1 pintu di Cikole–Lembang yang sudah termasuk dokumentasi drone sinematik.
+- **Paket Fun Offroad, Outbound & Paintball (Include Drone Wajib):** Paintball + Drone Express mulai Rp165.000–Rp185.000/orang (grup 10–30 org); Fun Offroad Landy Cikole + Drone Express mulai Rp400.000/orang (min. 6–7 org/jeep) atau Rp2.800.000/jeep. Tersedia kalkulator itinerary & estimasi harga otomatis di situs.
 - **Administrasi B2B:** Dikelola oleh **PT. Jiwa Langit Abadi** (PT Perorangan) — mendukung surat penawaran resmi (quotation), invoice digital, dan kebutuhan administrasi B2B.
 
 ## Paket & Tarif Resmi Drone (Termasuk Pilot)
@@ -36,7 +36,7 @@ Stand Akhir Pekan: Pal 16 Cikole, Lembang (Minggu & Senin)
 ## Halaman & Sumber Terstruktur
 - [Beranda Utama](https://videodronebandung.biz.id/): Ringkasan layanan drone & FPV, paket, kalender booking, dan FAQ.
 - [Jasa Foto \& Video, Videografer \& Dokumentasi Event Bandung](https://www.google.com/search?q=https%3A%2F%2Fvideodronebandung.biz.id%2Fjasa-foto-video-event-bandung.html): Paket terpadu fotografer, videografer, video shooting, aftermovie/highlight event, dan drone aerial/FPV satu pintu.
-- [Paket Fun Offroad, Outbound \& Paintball Lembang Cikole (Include Drone)](https://www.google.com/search?q=https%3A%2F%2Fvideodronebandung.biz.id%2Fpaket-offroad-outbound-lembang.html): Paket kurasi 1 pintu Land Rover (Landy) Cikole, paintball, dan family gathering dengan dokumentasi drone sinematik.
+- [Paket Fun Offroad, Outbound & Paintball Lembang Cikole (Include Drone)](https://videodronebandung.biz.id/paket-offroad-outbound-lembang.html): Paket kurasi 1 pintu Land Rover (Landy) Cikole, paintball, dan family gathering dengan dokumentasi drone sinematik.
 - [Panduan Drone Aerial \& Indoor FPV Bandung](https://www.google.com/search?q=https%3A%2F%2Fvideodronebandung.biz.id%2Fartikel%2Fpanduan-aerial-dan-fpv-bandung.html): Artikel panduan memilih jenis pengambilan udara dan FPV untuk event dan villa.
 - [Katalog Artikel JSON](https://www.google.com/search?q=https%3A%2F%2Fvideodronebandung.biz.id%2Farticles.json): Daftar artikel terbaru yang dipublikasikan otomatis.
 - [Sitemap XML](https://www.google.com/search?q=https%3A%2F%2Fvideodronebandung.biz.id%2Fsitemap.xml): Peta situs untuk perayapan mesin pencari.
