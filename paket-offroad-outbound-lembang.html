@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="id" class="scroll-smooth">
 <head>
@@ -172,7 +173,6 @@
     html, body {
       background-color: #060608;
       color: #f4f4f5;
-      overflow-x: clip;
     }
     .text-gold-gradient {
       background: linear-gradient(135deg, #f7e4a8 0%, #d4af37 50%, #b38f22 100%);
@@ -208,7 +208,6 @@
     }
     .golden-aura {
       background: radial-gradient(ellipse at center, rgba(212, 175, 55, 0.16) 0%, rgba(212, 175, 55, 0.04) 45%, transparent 72%);
-      filter: blur(28px);
     }
     .faq-content {
       display: grid;
@@ -243,7 +242,7 @@
 <body class="font-sans antialiased selection:bg-gold-500/30 selection:text-gold-200">
 
   <!-- Navbar -->
-  <header class="sticky top-0 z-50 bg-obsidian-950/85 backdrop-blur-xl border-b border-gold-500/15">
+  <header class="fixed top-0 inset-x-0 z-50 bg-obsidian-950/95 backdrop-blur-sm border-b border-gold-500/15">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
       <a href="/" class="flex items-center gap-2.5 shrink-0">
         <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-gold-300/25 to-gold-600/10 border border-gold-400/40 flex items-center justify-center text-gold-300">
@@ -272,9 +271,9 @@
     </div>
   </header>
 
-  <main>
+  <main class="pt-16">
     <!-- Hero -->
-    <section class="relative pt-16 pb-20 sm:pt-24 sm:pb-28 overflow-x-clip">
+    <section class="relative pt-16 pb-20 sm:pt-24 sm:pb-28 overflow-hidden">
       <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(212,175,55,0.13),transparent_60%)] pointer-events-none"></div>
       <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         <div class="lg:col-span-7">
@@ -989,7 +988,7 @@
     </section>
 
     <!-- Final CTA -->
-    <section class="relative py-20 bg-obsidian-950 overflow-x-clip">
+    <section class="relative py-20 bg-obsidian-950 overflow-hidden">
       <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-[640px] h-[300px] golden-aura pointer-events-none"></div>
       <div class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white">
@@ -1060,3 +1059,4 @@
   </script>
 </body>
 </html>
+```
